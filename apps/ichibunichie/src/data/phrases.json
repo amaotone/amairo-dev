@@ -1,0 +1,44 @@
+[
+	{
+		"id": "wagahai-wa-neko-de-aru",
+		"content": "吾輩は猫である。名前はまだ無い。",
+		"nickname": "",
+		"font": "Noto Serif JP",
+		"createdAt": null,
+		"book": {
+			"title": "吾輩は猫である",
+			"author": "夏目漱石",
+			"imageUrl": null,
+			"amazonUrl": "https://www.amazon.co.jp/s?k=吾輩は猫である",
+			"rakutenUrl": "https://search.rakuten.co.jp/search/mall/吾輩は猫である/"
+		}
+	},
+	{
+		"id": "ame-ni-mo-makezu",
+		"content": "雨ニモマケズ\n風ニモマケズ",
+		"nickname": "",
+		"font": "Noto Sans JP",
+		"createdAt": null,
+		"book": {
+			"title": "雨ニモマケズ",
+			"author": "宮沢賢治",
+			"imageUrl": null,
+			"amazonUrl": "https://www.amazon.co.jp/s?k=雨ニモマケズ",
+			"rakutenUrl": "https://search.rakuten.co.jp/search/mall/雨ニモマケズ/"
+		}
+	},
+	{
+		"id": "hashire-melos",
+		"content": "メロスは激怒した。",
+		"nickname": "",
+		"font": "Noto Serif JP",
+		"createdAt": null,
+		"book": {
+			"title": "走れメロス",
+			"author": "太宰治",
+			"imageUrl": null,
+			"amazonUrl": "https://www.amazon.co.jp/s?k=走れメロス",
+			"rakutenUrl": "https://search.rakuten.co.jp/search/mall/走れメロス/"
+		}
+	}
+]

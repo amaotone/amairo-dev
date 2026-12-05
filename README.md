@@ -3,7 +3,6 @@
 ## apps
 
 - `portfolio`: ポートフォリオサイト
-- `letter`: Web上で手紙を書いて画像として保存できるアプリ
 - `ichibunichie`: 本の一文から次に読む本と出会うサイト
 
 ## tech stack
@@ -30,6 +29,6 @@ bun run dev
 
 両方の Worker のビルド環境変数に `SKIP_DEPENDENCY_INSTALL=true`、`BUN_VERSION=1.4.5`、`NODE_VERSION=22.23.5` を設定します。デプロイ認証には Workers Builds の API トークン設定を使います。アプリのランタイム環境変数は不要です。
 
-`amairo-dev` は `amairo.dev` と `www.amairo.dev`、`ichibunichie` は `ichibunichie.com` に `dist/` の静的アセットを配信します。`letter` は引き続き `apps/letter/vercel.json` で Vercel にデプロイします。
+`amairo-dev` は `amairo.dev` と `www.amairo.dev`、`ichibunichie` は `ichibunichie.com` に `dist/` の静的アセットを配信します。
 
 `bun run build` は Vite の `static` モードで `dist/` を生成します。`bun run deploy` はそのディレクトリを再ビルドせずに配信します。アプリのディレクトリで `cf deploy --dry-run` を直接実行すると、Cloudflare Vite プラグインを使うビルド経路も検証できます。

@@ -1,34 +1,28 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Portfolio
 
-## Getting Started
+リポジトリのルートで依存関係をインストールし、開発サーバーを起動します。
 
-First, run the development server:
-
-```bash
-npm run dev
-# or
-yarn dev
+```sh
+bun install --frozen-lockfile
+bun run --filter portfolio dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+本番ビルドをローカルで確認するには、`apps/portfolio` で `bun run build` と
+`bun run preview` を実行します。`bun run deploy --dry-run` で Cloudflare の設定も検証できます。
 
-You can start editing the page by modifying `pages/index.tsx`. The page auto-updates as you edit the file.
+## Cloudflare Workers Builds
 
-[API routes](https://nextjs.org/docs/api-routes/introduction) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.ts`.
+`amairo-dev` Worker に Git リポジトリを接続し、次の値を設定します。
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/api-routes/introduction) instead of React pages.
+| 項目 | 値 |
+| --- | --- |
+| Root directory | `apps/portfolio` |
+| Build command | `(cd ../.. && bun install --frozen-lockfile) && bun run build` |
+| Deploy command | `bun run deploy` |
+| Build variable | `SKIP_DEPENDENCY_INSTALL=true` |
+| Build variable | `BUN_VERSION=1.4.5` |
+| Build variable | `NODE_VERSION=22.23.5` |
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+初回は `workers.dev` の URL で確認します。`www.amairo.dev` は設定に含めていません。
+本番切替時に既存の DNS レコードと Vercel のドメイン設定を確認し、競合を解消してから
+`wrangler.jsonc` に `{"pattern":"www.amairo.dev","custom_domain":true}` を `routes` の要素として追加します。

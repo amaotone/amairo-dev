@@ -1,8 +1,12 @@
 {
-  "extends": "@amairo-dev/tsconfig/nextjs.json",
-  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx"],
-  "exclude": ["node_modules"],
-  "compilerOptions": {
-    "jsx": "preserve"
-  }
+	"extends": "@amairo-dev/tsconfig/base.json",
+	"include": ["**/*.ts", "**/*.tsx"],
+	"compilerOptions": {
+		"jsx": "react-jsx",
+		"lib": ["ES2022", "DOM", "DOM.Iterable"],
+		"module": "ESNext",
+		"moduleResolution": "Bundler",
+		"target": "ES2022",
+		"types": ["vite/client"]
+	}
 }

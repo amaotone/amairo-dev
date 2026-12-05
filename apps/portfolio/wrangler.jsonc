@@ -1,6 +1,10 @@
 {
 	"name": "amairo-dev",
 	"compatibility_date": "2026-12-05",
+	"routes": [
+		{ "pattern": "www.amairo.dev", "custom_domain": true },
+		{ "pattern": "amairo.dev", "custom_domain": true }
+	],
 	"assets": {
 		"directory": "./dist"
 	}

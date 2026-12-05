@@ -1,9 +1,22 @@
 {
-  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": [
-    "github>hatena/renovate-config",
-    "monorepo:turbo",
-    "group:recommended",
-    "group:allNonMajor"
-  ]
+	"$schema": "https://docs.renovatebot.com/renovate-schema.json",
+	"extends": ["config:recommended"],
+	"timezone": "Asia/Tokyo",
+	"schedule": ["* * * * 1"],
+	"prConcurrentLimit": 3,
+	"minimumReleaseAge": "7 days",
+	"automerge": false,
+	"labels": ["renovate"],
+	"vulnerabilityAlerts": {
+		"labels": ["security"]
+	},
+	"packageRules": [
+		{
+			"matchManagers": ["bun"],
+			"matchDatasources": ["npm"],
+			"matchUpdateTypes": ["minor", "patch"],
+			"groupName": "Bun workspace dependencies (minor and patch)",
+			"groupSlug": "bun-non-major"
+		}
+	]
 }

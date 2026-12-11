@@ -13,8 +13,8 @@
 	},
 	"devDependencies": {
 		"@amairo-dev/tsconfig": "workspace:*",
-		"@cloudflare/vite-plugin": "2.0.0-rc.7",
-		"@types/react": "19.3.0",
+		"@cloudflare/vite-plugin": "2.0.0-rc.9",
+		"@types/react": "19.3.3",
 		"@types/react-dom": "19.3.0",
 		"@vitejs/plugin-react": "6.3.1",
 		"cf": "1.0.0-rc.7",
